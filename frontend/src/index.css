@@ -1,0 +1,55 @@
+@import "tailwindcss";
+@theme {
+  --color-saffron: #FF9933;
+  --color-saffron-light: #FFB366;
+  --color-saffron-dark: #D97706;
+  --color-cream: #FFF8F0;
+  --color-cream-dark: #F5E6D3;
+  --color-sandalwood: #C19A6B;
+  --color-gold: #D4AF37;
+  --color-gold-light: #F0D78C;
+  --font-display: "Cormorant Garamond", serif;
+  --font-body: "Crimson Pro", serif;
+}
+
+@layer base {
+  body {
+    @apply bg-cream text-gray-900 font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-semibold leading-tight;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply px-6 py-2.5 rounded-full font-medium transition-all duration-200 cursor-pointer text-sm;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-br from-saffron to-saffron-dark text-white shadow-sm hover:translate-y-[-2px] hover:shadow-md active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-saffron border-[1.5px] border-saffron hover:bg-saffron hover:text-white;
+  }
+
+  .btn-text {
+    @apply text-gray-600 px-4 py-2 hover:text-saffron;
+  }
+
+  .container-sacred {
+    @apply max-w-[1280px] mx-auto px-6 md:px-8 lg:px-12;
+  }
+}
+
+/* Custom animations from original index.html */
+@keyframes drift {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(50px, 50px); }
+}
+
+.animate-drift {
+  animation: drift 60s linear infinite;
+}

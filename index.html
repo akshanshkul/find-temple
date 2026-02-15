@@ -1,0 +1,1581 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spiritual Connect - Find Your Kirtan Tribe</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600&family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --saffron-primary: #FF9933;
+            --saffron-light: #FFB366;
+            --saffron-dark: #D97706;
+            --cream: #FFF8F0;
+            --cream-dark: #F5E6D3;
+            --sandalwood: #C19A6B;
+            --gold: #D4AF37;
+            --gold-light: #F0D78C;
+            --white: #FFFFFF;
+            --grey-100: #F5F5F4;
+            --grey-200: #E7E5E4;
+            --grey-300: #D6D3D1;
+            --grey-400: #A8A29E;
+            --grey-600: #57534E;
+            --grey-800: #292524;
+            --grey-900: #1C1917;
+            --text-primary: #1C1917;
+            --text-secondary: #57534E;
+            --text-tertiary: #A8A29E;
+            --border-color: #E7E5E4;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.12);
+            --font-display: 'Cormorant Garamond', serif;
+            --font-body: 'Crimson Pro', serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-size: 17px;
+            line-height: 1.7;
+            color: var(--text-primary);
+            background: var(--cream);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        #root { min-height: 100vh; }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 248, 240, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .om-symbol {
+            font-size: 1.5em;
+            color: var(--saffron-primary);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            padding: 0.5rem 0;
+            font-size: 1rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: color 0.2s;
+            border: none;
+            background: none;
+            font-family: inherit;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--saffron-primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: all 0.25s;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            color: var(--white);
+            background: linear-gradient(135deg, var(--saffron-primary), var(--saffron-dark));
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary {
+            color: var(--saffron-primary);
+            background: var(--white);
+            border: 1.5px solid var(--saffron-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--saffron-primary);
+            color: var(--white);
+        }
+
+        .btn-text {
+            color: var(--text-secondary);
+            background: none;
+            padding: 0.5rem 1rem;
+        }
+
+        .hero {
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(180deg, var(--cream) 0%, var(--cream-dark) 100%);
+        }
+
+        .hero-background {
+            position: absolute;
+            inset: 0;
+            opacity: 0.03;
+            background-image: 
+                radial-gradient(circle at 20% 30%, var(--saffron-primary) 1px, transparent 1px),
+                radial-gradient(circle at 60% 70%, var(--gold) 1px, transparent 1px);
+            background-size: 80px 80px, 60px 60px;
+            animation: drift 60s linear infinite;
+        }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            text-align: center;
+            max-width: 900px;
+            padding: 3rem 1.5rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 7vw, 5rem);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--saffron-primary) 0%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 4rem;
+        }
+
+        .btn-hero {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            border-radius: 100px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--saffron-primary);
+            line-height: 1;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 3rem;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .event-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.25s;
+            cursor: pointer;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .event-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--saffron-light);
+        }
+
+        .event-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .event-type {
+            display: inline-block;
+            padding: 0.4rem 0.9rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            background: linear-gradient(135deg, var(--saffron-light), var(--gold-light));
+            color: var(--grey-900);
+            border-radius: 100px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .event-date {
+            font-size: 0.9rem;
+            color: var(--text-tertiary);
+        }
+
+        .event-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .event-location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .event-host {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .event-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--saffron-primary), var(--gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .event-host-name {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .event-instruments {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .instrument-badge {
+            padding: 0.3rem 0.8rem;
+            font-size: 0.85rem;
+            background: var(--cream-dark);
+            color: var(--text-primary);
+            border-radius: 100px;
+        }
+
+        .event-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .event-participants {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .btn-join {
+            padding: 0.6rem 1.3rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--white);
+            background: var(--saffron-primary);
+            border: none;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .btn-join:hover {
+            background: var(--saffron-dark);
+            transform: scale(1.05);
+        }
+
+        .quote-section {
+            padding: 4rem 0;
+            background: var(--white);
+        }
+
+        .quote-card {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .quote-icon {
+            font-size: 4rem;
+            color: var(--saffron-light);
+            opacity: 0.3;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .quote-text {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 400;
+            font-style: italic;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .quote-source {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 1rem;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: scaleIn 0.3s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--grey-100);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            background: var(--grey-200);
+            transform: rotate(90deg);
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            font-size: 1rem;
+            font-family: var(--font-body);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--white);
+            transition: all 0.25s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--saffron-primary);
+            box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.1);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 1rem 1.5rem;
+            background: var(--saffron-primary);
+            color: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow-xl);
+            z-index: 10000;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .footer {
+            background: var(--grey-900);
+            color: var(--grey-300);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .footer-tagline {
+            color: var(--grey-400);
+        }
+
+        .footer-column h4 {
+            color: var(--white);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-column a {
+            display: block;
+            color: var(--grey-400);
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: color 0.2s;
+            text-decoration: none;
+        }
+
+        .footer-column a:hover {
+            color: var(--saffron-light);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--grey-800);
+            color: var(--grey-400);
+        }
+
+        /* Yatra Styles */
+        .yatra-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: all 0.25s;
+            cursor: pointer;
+        }
+
+        .yatra-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .yatra-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--saffron-light), var(--gold-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+        }
+
+        .yatra-content {
+            padding: 2rem;
+        }
+
+        .yatra-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .yatra-dates {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .yatra-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: var(--grey-100);
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .yatra-detail {
+            text-align: center;
+        }
+
+        .yatra-detail-value {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--saffron-primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .yatra-detail-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .yatra-activities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .activity-tag {
+            padding: 0.4rem 0.9rem;
+            background: var(--cream-dark);
+            border-radius: 100px;
+            font-size: 0.85rem;
+        }
+
+        /* Bhandara Styles */
+        .bhandara-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.25s;
+            cursor: pointer;
+        }
+
+        .bhandara-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .bhandara-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .bhandara-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .bhandara-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .bhandara-going {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Create Event Form Styles */
+        .create-form {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-heading {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--saffron-primary);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-input[type="textarea"] {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        textarea.form-input {
+            min-height: 100px;
+            resize: vertical;
+            font-family: var(--font-body);
+        }
+
+        select.form-input {
+            cursor: pointer;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .checkbox-item label {
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .page-header {
+            padding: 3rem 0 2rem;
+            background: linear-gradient(180deg, var(--cream) 0%, var(--cream-dark) 100%);
+        }
+
+        .page-title {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-description {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 968px) {
+            .nav-menu { display: none; }
+            .footer-content { grid-template-columns: 1fr 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .create-form { padding: 2rem 1.5rem; }
+        }
+
+        @media (max-width: 640px) {
+            .hero-stats { flex-direction: column; gap: 1.5rem; }
+            .events-grid { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: 1fr; }
+            .yatra-details { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Mock Data
+        const mockEvents = [
+            {
+                id: '1',
+                title: 'Hare Krishna Kirtan Night',
+                type: 'Kirtan Night',
+                description: 'Join us for an evening of devotional chanting',
+                location: 'ISKCON Temple, Dwarka, Delhi',
+                date: '2024-02-20',
+                time: '18:00',
+                host: { name: 'Govinda Das', id: 'host1' },
+                instruments: ['Harmonium', 'Tabla', 'Vocals'],
+                participants: 24,
+                maxParticipants: 50,
+                cost: 'Free'
+            },
+            {
+                id: '2',
+                title: 'Sunset Meditation & Bhajan',
+                type: 'Meditation',
+                description: 'Peace through guided meditation and bhajans',
+                location: 'Laxmi Nagar Community Center, Delhi',
+                date: '2024-02-22',
+                time: '17:30',
+                host: { name: 'Priya Mehta', id: 'host2' },
+                instruments: ['Flute', 'Guitar'],
+                participants: 18,
+                maxParticipants: 30,
+                cost: 'Free'
+            },
+            {
+                id: '3',
+                title: 'Ram Bhajan Gathering',
+                type: 'Bhajan',
+                description: 'Traditional Ram bhajans with classical music',
+                location: 'Ram Mandir, Karol Bagh, Delhi',
+                date: '2024-02-25',
+                time: '19:00',
+                host: { name: 'Shankar Sharma', id: 'host3' },
+                instruments: ['Tabla', 'Harmonium', 'Mridanga'],
+                participants: 32,
+                maxParticipants: 60,
+                cost: 'Free'
+            }
+        ];
+
+        const mockYatras = [
+            {
+                id: 'y1',
+                title: 'Vrindavan Dham Yatra',
+                destination: 'Vrindavan, Uttar Pradesh',
+                startDate: '2024-03-15',
+                endDate: '2024-03-18',
+                cost: 8500,
+                seatsAvailable: 12,
+                totalSeats: 25,
+                activities: ['Darshan', 'Kirtan', 'Parikrama'],
+                organizer: 'Bhakti Tours',
+                image: '🛕',
+                description: 'Divine 4-day pilgrimage to the land of Krishna'
+            },
+            {
+                id: 'y2',
+                title: 'Haridwar Rishikesh Journey',
+                destination: 'Haridwar & Rishikesh, Uttarakhand',
+                startDate: '2024-03-22',
+                endDate: '2024-03-25',
+                cost: 6500,
+                seatsAvailable: 8,
+                totalSeats: 20,
+                activities: ['Ganga Aarti', 'Meditation', 'Yoga'],
+                organizer: 'Sacred Journeys',
+                image: '🌊',
+                description: 'Experience the holy Ganga and Himalayan spirituality'
+            },
+            {
+                id: 'y3',
+                title: 'Tirupati Balaji Darshan',
+                destination: 'Tirupati, Andhra Pradesh',
+                startDate: '2024-04-05',
+                endDate: '2024-04-07',
+                cost: 12000,
+                seatsAvailable: 5,
+                totalSeats: 15,
+                activities: ['Darshan', 'Special Puja', 'Prasad'],
+                organizer: 'Divine Travels',
+                image: '⛰️',
+                description: 'Blessed darshan of Lord Venkateswara'
+            }
+        ];
+
+        const mockBhandaras = [
+            {
+                id: 'b1',
+                title: 'Sunday Langar - ISKCON Temple',
+                location: 'ISKCON Temple, Dwarka, Delhi',
+                schedule: 'Every Sunday, 12:00 PM - 3:00 PM',
+                organizer: 'ISKCON Community',
+                attendees: '250+ regularly attend',
+                icon: '🍛'
+            },
+            {
+                id: 'b2',
+                title: 'Hanuman Jayanti Bhandara',
+                location: 'Hanuman Mandir, Connaught Place, Delhi',
+                schedule: 'March 25, 2024 - 11:00 AM onwards',
+                organizer: 'Temple Committee',
+                attendees: '500+ going',
+                icon: '🥘'
+            },
+            {
+                id: 'b3',
+                title: 'Prasad Distribution - Ram Navami',
+                location: 'Ram Mandir, Karol Bagh, Delhi',
+                schedule: 'April 17, 2024 - All Day',
+                organizer: 'Bhakti Sangam',
+                attendees: '1000+ going',
+                icon: '🍚'
+            }
+        ];
+
+        const spiritualQuotes = [
+            {
+                text: "The soul can never be cut to pieces by any weapon, nor burned by fire, nor moistened by water, nor withered by the wind.",
+                source: "Bhagavad Gita 2.23"
+            },
+            {
+                text: "You have the right to work, but never to the fruit of work.",
+                source: "Bhagavad Gita 2.47"
+            },
+            {
+                text: "When meditation is mastered, the mind is unwavering like the flame of a lamp in a windless place.",
+                source: "Bhagavad Gita 6.19"
+            }
+        ];
+
+        function App() {
+            const [currentPage, setCurrentPage] = useState('home');
+            const [events, setEvents] = useState(mockEvents);
+            const [yatras, setYatras] = useState(mockYatras);
+            const [bhandaras, setBhandaras] = useState(mockBhandaras);
+            const [showLoginModal, setShowLoginModal] = useState(false);
+            const [showCreateEventModal, setShowCreateEventModal] = useState(false);
+            const [currentUser, setCurrentUser] = useState(null);
+            const [toast, setToast] = useState(null);
+            const [dailyQuote] = useState(spiritualQuotes[Math.floor(Math.random() * spiritualQuotes.length)]);
+            const [formData, setFormData] = useState({
+                title: '',
+                type: '',
+                description: '',
+                location: '',
+                date: '',
+                time: '',
+                maxParticipants: 50,
+                cost: 'Free',
+                instruments: []
+            });
+
+            const showToast = (message) => {
+                setToast(message);
+                setTimeout(() => setToast(null), 3000);
+            };
+
+            const handleJoinEvent = (eventId) => {
+                if (!currentUser) {
+                    setShowLoginModal(true);
+                    return;
+                }
+
+                const updatedEvents = events.map(event => {
+                    if (event.id === eventId && event.participants < event.maxParticipants) {
+                        return { ...event, participants: event.participants + 1 };
+                    }
+                    return event;
+                });
+                setEvents(updatedEvents);
+                showToast('Successfully joined the event! 🎉');
+            };
+
+            const handleJoinYatra = (yatraId) => {
+                if (!currentUser) {
+                    setShowLoginModal(true);
+                    return;
+                }
+                showToast('Yatra booking request sent! 🙏');
+            };
+
+            const handleJoinBhandara = (bhandaraId) => {
+                if (!currentUser) {
+                    setShowLoginModal(true);
+                    return;
+                }
+                showToast('Marked as going! 🙏');
+            };
+
+            const handleLogin = () => {
+                const demoUser = {
+                    id: 'demo123',
+                    name: 'Radha Sharma',
+                    email: 'demo@spiritualconnect.com',
+                    city: 'Mumbai, Maharashtra'
+                };
+                setCurrentUser(demoUser);
+                setShowLoginModal(false);
+                showToast('Welcome back! 🙏');
+            };
+
+            const handleCreateEvent = (e) => {
+                e.preventDefault();
+                if (!currentUser) {
+                    setShowLoginModal(true);
+                    return;
+                }
+
+                const newEvent = {
+                    id: Date.now().toString(),
+                    ...formData,
+                    host: { name: currentUser.name, id: currentUser.id },
+                    participants: 0
+                };
+
+                setEvents([newEvent, ...events]);
+                setShowCreateEventModal(false);
+                setFormData({
+                    title: '',
+                    type: '',
+                    description: '',
+                    location: '',
+                    date: '',
+                    time: '',
+                    maxParticipants: 50,
+                    cost: 'Free',
+                    instruments: []
+                });
+                showToast('Event created successfully! 🎉');
+                setCurrentPage('events');
+            };
+
+            const handleInstrumentToggle = (instrument) => {
+                setFormData(prev => ({
+                    ...prev,
+                    instruments: prev.instruments.includes(instrument)
+                        ? prev.instruments.filter(i => i !== instrument)
+                        : [...prev.instruments, instrument]
+                }));
+            };
+
+            const getInitials = (name) => {
+                return name.split(' ').map(word => word[0]).join('').toUpperCase().slice(0, 2);
+            };
+
+            const formatDate = (dateString) => {
+                const date = new Date(dateString);
+                const options = { month: 'short', day: 'numeric', year: 'numeric' };
+                return date.toLocaleDateString('en-US', options);
+            };
+
+            const getInstrumentIcon = (instrument) => {
+                const icons = {
+                    'Guitar': '🎸',
+                    'Tabla': '🥁',
+                    'Harmonium': '🎹',
+                    'Flute': '🎺',
+                    'Mridanga': '🥁',
+                    'Vocals': '🎤'
+                };
+                return icons[instrument] || '🎵';
+            };
+
+            return (
+                <div>
+                    {/* Navigation */}
+                    <nav className="navbar">
+                        <div className="nav-container">
+                            <div className="nav-logo">
+                                <span className="om-symbol">ॐ</span>
+                                <span className="logo-text">Spiritual Connect</span>
+                            </div>
+                            <div className="nav-menu">
+                                <button className={`nav-link ${currentPage === 'home' ? 'active' : ''}`} onClick={() => setCurrentPage('home')}>Home</button>
+                                <button className={`nav-link ${currentPage === 'events' ? 'active' : ''}`} onClick={() => setCurrentPage('events')}>Events</button>
+                                <button className={`nav-link ${currentPage === 'yatras' ? 'active' : ''}`} onClick={() => setCurrentPage('yatras')}>Yatras</button>
+                                <button className={`nav-link ${currentPage === 'bhandaras' ? 'active' : ''}`} onClick={() => setCurrentPage('bhandaras')}>Bhandaras</button>
+                            </div>
+                            <div className="nav-actions">
+                                <button className="btn btn-primary" onClick={() => currentUser ? setShowCreateEventModal(true) : setShowLoginModal(true)}>Host Event</button>
+                                {currentUser ? (
+                                    <button className="btn btn-text" onClick={() => setCurrentUser(null)}>Logout</button>
+                                ) : (
+                                    <button className="btn btn-text" onClick={() => setShowLoginModal(true)}>Login</button>
+                                )}
+                            </div>
+                        </div>
+                    </nav>
+
+                    {/* Hero Section */}
+                    {currentPage === 'home' && (
+                        <>
+                            <section className="hero">
+                                <div className="hero-background"></div>
+                                <div className="hero-content">
+                                    <h1 className="hero-title">
+                                        Find Your<br/>
+                                        <span className="gradient-text">Kirtan Tribe</span><br/>
+                                        Near You
+                                    </h1>
+                                    <p className="hero-subtitle">
+                                        Connect with devotional souls, join spiritual gatherings,<br/>
+                                        and create harmony through music and mindfulness
+                                    </p>
+                                    <div className="hero-actions">
+                                        <button className="btn btn-primary btn-hero" onClick={() => setCurrentPage('events')}>
+                                            Discover Events →
+                                        </button>
+                                        <button className="btn btn-secondary btn-hero">
+                                            Host a Gathering
+                                        </button>
+                                    </div>
+                                    <div className="hero-stats">
+                                        <div className="stat">
+                                            <div className="stat-number">2,847</div>
+                                            <div className="stat-label">Active Members</div>
+                                        </div>
+                                        <div className="stat">
+                                            <div className="stat-number">156</div>
+                                            <div className="stat-label">Events This Month</div>
+                                        </div>
+                                        <div className="stat">
+                                            <div className="stat-number">42</div>
+                                            <div className="stat-label">Cities</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            {/* Quote Section */}
+                            <section className="quote-section">
+                                <div className="container">
+                                    <div className="quote-card">
+                                        <div className="quote-icon">❝</div>
+                                        <p className="quote-text">{dailyQuote.text}</p>
+                                        <p className="quote-source">— {dailyQuote.source}</p>
+                                    </div>
+                                </div>
+                            </section>
+
+                            {/* Nearby Events */}
+                            <section className="section">
+                                <div className="container">
+                                    <div className="section-header">
+                                        <div>
+                                            <h2 className="section-title">Nearby Spiritual Gatherings</h2>
+                                            <p className="section-subtitle">Join devotional events happening around you</p>
+                                        </div>
+                                        <button className="btn btn-secondary" onClick={() => setCurrentPage('events')}>View All →</button>
+                                    </div>
+                                    
+                                    <div className="events-grid">
+                                        {events.slice(0, 3).map(event => (
+                                            <div key={event.id} className="event-card">
+                                                <div className="event-header">
+                                                    <span className="event-type">{event.type}</span>
+                                                    <span className="event-date">{formatDate(event.date)}</span>
+                                                </div>
+                                                <h3 className="event-title">{event.title}</h3>
+                                                <div className="event-location">
+                                                    <span>📍</span>
+                                                    <span>{event.location}</span>
+                                                </div>
+                                                <div className="event-host">
+                                                    <div className="event-avatar">{getInitials(event.host.name)}</div>
+                                                    <span className="event-host-name">Hosted by {event.host.name}</span>
+                                                </div>
+                                                <div className="event-instruments">
+                                                    {event.instruments.map((inst, idx) => (
+                                                        <span key={idx} className="instrument-badge">
+                                                            {getInstrumentIcon(inst)} {inst}
+                                                        </span>
+                                                    ))}
+                                                </div>
+                                                <div className="event-footer">
+                                                    <span className="event-participants">{event.participants}/{event.maxParticipants} joined</span>
+                                                    <button className="btn-join" onClick={() => handleJoinEvent(event.id)}>
+                                                        Join Event
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </section>
+                        </>
+                    )}
+
+                    {/* Yatras Page */}
+                    {currentPage === 'yatras' && (
+                        <section className="section">
+                            <div className="container">
+                                <div className="page-header" style={{padding: '3rem 0 2rem', marginBottom: '3rem'}}>
+                                    <h1 className="page-title">Sacred Journeys</h1>
+                                    <p className="page-description">Join pilgrims on transformative spiritual yatras across India</p>
+                                </div>
+                                
+                                <div className="events-grid">
+                                    {yatras.map(yatra => (
+                                        <div key={yatra.id} className="yatra-card">
+                                            <div className="yatra-image">{yatra.image}</div>
+                                            <div className="yatra-content">
+                                                <h3 className="yatra-title">{yatra.title}</h3>
+                                                <div className="yatra-dates">
+                                                    <span>📅</span>
+                                                    <span>{formatDate(yatra.startDate)} - {formatDate(yatra.endDate)}</span>
+                                                </div>
+                                                <div className="yatra-details">
+                                                    <div className="yatra-detail">
+                                                        <div className="yatra-detail-value">₹{yatra.cost.toLocaleString()}</div>
+                                                        <div className="yatra-detail-label">Per Person</div>
+                                                    </div>
+                                                    <div className="yatra-detail">
+                                                        <div className="yatra-detail-value">{yatra.seatsAvailable}</div>
+                                                        <div className="yatra-detail-label">Seats Left</div>
+                                                    </div>
+                                                </div>
+                                                <div className="yatra-activities">
+                                                    {yatra.activities.map((act, idx) => (
+                                                        <span key={idx} className="activity-tag">{act}</span>
+                                                    ))}
+                                                </div>
+                                                <button className="btn-join" style={{width: '100%'}} onClick={() => handleJoinYatra(yatra.id)}>
+                                                    Join Yatra
+                                                </button>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </section>
+                    )}
+
+                    {/* Bhandaras Page */}
+                    {currentPage === 'bhandaras' && (
+                        <section className="section">
+                            <div className="container">
+                                <div className="page-header" style={{padding: '3rem 0 2rem', marginBottom: '3rem'}}>
+                                    <h1 className="page-title">Community Bhandaras</h1>
+                                    <p className="page-description">Find free prasad and langar seva opportunities</p>
+                                </div>
+                                
+                                <div className="events-grid">
+                                    {bhandaras.map(bhandara => (
+                                        <div key={bhandara.id} className="bhandara-card">
+                                            <div className="bhandara-icon">{bhandara.icon}</div>
+                                            <h3 className="bhandara-title">{bhandara.title}</h3>
+                                            <div className="bhandara-info">
+                                                <span>📍</span>
+                                                <span>{bhandara.location}</span>
+                                            </div>
+                                            <div className="bhandara-info">
+                                                <span>🕐</span>
+                                                <span>{bhandara.schedule}</span>
+                                            </div>
+                                            <div className="bhandara-info">
+                                                <span>👤</span>
+                                                <span>Organized by {bhandara.organizer}</span>
+                                            </div>
+                                            <div className="bhandara-going">
+                                                <span style={{color: 'var(--text-secondary)'}}>{bhandara.attendees}</span>
+                                                <button className="btn-join" onClick={() => handleJoinBhandara(bhandara.id)}>
+                                                    Mark Going
+                                                </button>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </section>
+                    )}
+
+                    {/* Events Page */}
+                    {currentPage === 'events' && (
+                        <section className="section">
+                            <div className="container">
+                                <div className="section-header">
+                                    <div>
+                                        <h2 className="section-title">All Spiritual Events</h2>
+                                        <p className="section-subtitle">Discover kirtan nights, bhajan gatherings, and devotional music sessions</p>
+                                    </div>
+                                </div>
+                                
+                                <div className="events-grid">
+                                    {events.map(event => (
+                                        <div key={event.id} className="event-card">
+                                            <div className="event-header">
+                                                <span className="event-type">{event.type}</span>
+                                                <span className="event-date">{formatDate(event.date)}</span>
+                                            </div>
+                                            <h3 className="event-title">{event.title}</h3>
+                                            <div className="event-location">
+                                                <span>📍</span>
+                                                <span>{event.location}</span>
+                                            </div>
+                                            <div className="event-host">
+                                                <div className="event-avatar">{getInitials(event.host.name)}</div>
+                                                <span className="event-host-name">Hosted by {event.host.name}</span>
+                                            </div>
+                                            <div className="event-instruments">
+                                                {event.instruments.map((inst, idx) => (
+                                                    <span key={idx} className="instrument-badge">
+                                                        {getInstrumentIcon(inst)} {inst}
+                                                    </span>
+                                                ))}
+                                            </div>
+                                            <div className="event-footer">
+                                                <span className="event-participants">{event.participants}/{event.maxParticipants} joined</span>
+                                                <button className="btn-join" onClick={() => handleJoinEvent(event.id)}>
+                                                    Join Event
+                                                </button>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </section>
+                    )}
+
+                    {/* Footer */}
+                    <footer className="footer">
+                        <div className="container">
+                            <div className="footer-content">
+                                <div className="footer-brand">
+                                    <div className="footer-logo">
+                                        <span className="om-symbol">ॐ</span>
+                                        <span className="logo-text">Spiritual Connect</span>
+                                    </div>
+                                    <p className="footer-tagline">Connecting hearts through devotion</p>
+                                </div>
+                                <div className="footer-column">
+                                    <h4>Platform</h4>
+                                    <a onClick={() => setCurrentPage('events')}>Events</a>
+                                    <a>Yatras</a>
+                                    <a>Bhandaras</a>
+                                </div>
+                                <div className="footer-column">
+                                    <h4>Community</h4>
+                                    <a>Guidelines</a>
+                                    <a>Safety</a>
+                                    <a>Support</a>
+                                </div>
+                                <div className="footer-column">
+                                    <h4>About</h4>
+                                    <a>Our Story</a>
+                                    <a>Contact</a>
+                                    <a>Terms</a>
+                                </div>
+                            </div>
+                            <div className="footer-bottom">
+                                <p>© 2024 Spiritual Connect. Made with devotion 🙏</p>
+                            </div>
+                        </div>
+                    </footer>
+
+                    {/* Login Modal */}
+                    {showLoginModal && (
+                        <div className="modal-overlay" onClick={() => setShowLoginModal(false)}>
+                            <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+                                <button className="modal-close" onClick={() => setShowLoginModal(false)}>✕</button>
+                                <h2 className="modal-title">Sign In</h2>
+                                <div className="form-group">
+                                    <label className="form-label">Email or Phone</label>
+                                    <input type="text" className="form-input" placeholder="your@email.com" />
+                                </div>
+                                <div className="form-group">
+                                    <label className="form-label">Password</label>
+                                    <input type="password" className="form-input" placeholder="Enter your password" />
+                                </div>
+                                <button className="btn btn-primary" style={{width: '100%'}} onClick={handleLogin}>
+                                    Sign In
+                                </button>
+                                <div style={{textAlign: 'center', marginTop: '1rem', padding: '1rem 0', borderTop: '1px solid var(--border-color)'}}>
+                                    <button className="btn btn-secondary" style={{width: '100%'}} onClick={handleLogin}>
+                                        🚀 Quick Demo Login
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Create Event Modal */}
+                    {showCreateEventModal && (
+                        <div className="modal-overlay" onClick={() => setShowCreateEventModal(false)}>
+                            <div className="modal-content" style={{maxWidth: '700px'}} onClick={(e) => e.stopPropagation()}>
+                                <button className="modal-close" onClick={() => setShowCreateEventModal(false)}>✕</button>
+                                <h2 className="modal-title">Create Spiritual Event</h2>
+                                <form onSubmit={handleCreateEvent}>
+                                    <div className="form-section">
+                                        <h3 className="section-heading">Basic Information</h3>
+                                        <div className="form-group">
+                                            <label className="form-label">Event Name *</label>
+                                            <input 
+                                                type="text" 
+                                                className="form-input" 
+                                                placeholder="e.g., Hare Krishna Kirtan Night"
+                                                value={formData.title}
+                                                onChange={(e) => setFormData({...formData, title: e.target.value})}
+                                                required
+                                            />
+                                        </div>
+                                        <div className="form-group">
+                                            <label className="form-label">Event Type *</label>
+                                            <select 
+                                                className="form-input"
+                                                value={formData.type}
+                                                onChange={(e) => setFormData({...formData, type: e.target.value})}
+                                                required
+                                            >
+                                                <option value="">Select event type</option>
+                                                <option value="Kirtan Night">Kirtan Night</option>
+                                                <option value="Bhajan">Bhajan</option>
+                                                <option value="Satsang">Satsang</option>
+                                                <option value="Meditation">Meditation</option>
+                                                <option value="Temple Visit">Temple Visit</option>
+                                            </select>
+                                        </div>
+                                        <div className="form-group">
+                                            <label className="form-label">Description *</label>
+                                            <textarea 
+                                                className="form-input"
+                                                rows="3"
+                                                placeholder="Describe your event..."
+                                                value={formData.description}
+                                                onChange={(e) => setFormData({...formData, description: e.target.value})}
+                                                required
+                                            />
+                                        </div>
+                                    </div>
+
+                                    <div className="form-section">
+                                        <h3 className="section-heading">Location & Time</h3>
+                                        <div className="form-group">
+                                            <label className="form-label">Location *</label>
+                                            <input 
+                                                type="text" 
+                                                className="form-input" 
+                                                placeholder="Full address"
+                                                value={formData.location}
+                                                onChange={(e) => setFormData({...formData, location: e.target.value})}
+                                                required
+                                            />
+                                        </div>
+                                        <div className="form-row">
+                                            <div className="form-group">
+                                                <label className="form-label">Date *</label>
+                                                <input 
+                                                    type="date" 
+                                                    className="form-input"
+                                                    value={formData.date}
+                                                    onChange={(e) => setFormData({...formData, date: e.target.value})}
+                                                    required
+                                                />
+                                            </div>
+                                            <div className="form-group">
+                                                <label className="form-label">Time *</label>
+                                                <input 
+                                                    type="time" 
+                                                    className="form-input"
+                                                    value={formData.time}
+                                                    onChange={(e) => setFormData({...formData, time: e.target.value})}
+                                                    required
+                                                />
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div className="form-section">
+                                        <h3 className="section-heading">Instruments Needed</h3>
+                                        <div className="checkbox-group">
+                                            {['Guitar', 'Tabla', 'Harmonium', 'Flute', 'Mridanga', 'Vocals'].map(inst => (
+                                                <div key={inst} className="checkbox-item">
+                                                    <input 
+                                                        type="checkbox" 
+                                                        id={inst}
+                                                        checked={formData.instruments.includes(inst)}
+                                                        onChange={() => handleInstrumentToggle(inst)}
+                                                    />
+                                                    <label htmlFor={inst}>{getInstrumentIcon(inst)} {inst}</label>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" className="btn btn-primary" style={{width: '100%', padding: '1rem'}}>
+                                        Create Event 🙏
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Toast */}
+                    {toast && (
+                        <div className="toast">{toast}</div>
+                    )}
+                </div>
+            );
+        }
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
